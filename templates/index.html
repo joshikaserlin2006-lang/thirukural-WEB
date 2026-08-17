@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thirukkural Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>திருக்குறள் Explorer</h1>
+            <p class="subtitle">Thirukkural — 1330 verses of wisdom by Thiruvalluvar</p>
+        </header>
+
+        <div class="search-section">
+            <input type="number" id="kuralInput" min="1" max="1330" placeholder="Enter Kural number (1–1330)">
+            <button id="searchBtn" onclick="searchKural()">Search</button>
+            <button id="randomBtn" onclick="randomKural()" class="secondary">Random Kural</button>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="result" class="result hidden">
+            <div class="kural-number" id="kuralNumber"></div>
+            <div class="kural-text">
+                <p class="tamil-line" id="line1"></p>
+                <p class="tamil-line" id="line2"></p>
+            </div>
+            <div class="kural-meta" id="chapter"></div>
+            <div class="kural-section">
+                <h3>English Translation</h3>
+                <p id="engTranslation"></p>
+            </div>
+            <div class="kural-section">
+                <h3>Tamil Explanation (Mu. Varadarajan)</h3>
+                <p class="tamil-text" id="taMuVa"></p>
+            </div>
+            <div class="kural-section">
+                <h3>Tamil Explanation (Solomon Pappaiah)</h3>
+                <p class="tamil-text" id="taSalamon"></p>
+            </div>
+            <div class="kural-section">
+                <h3>Tamil Explanation (Kalaignar)</h3>
+                <p class="tamil-text" id="taKalaignar"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const kuralInput = document.getElementById("kuralInput");
+        const resultDiv = document.getElementById("result");
+        const errorDiv = document.getElementById("error");
+
+        kuralInput.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") searchKural();
+        });
+
+        function showError(msg) {
+            errorDiv.textContent = msg;
+            errorDiv.classList.remove("hidden");
+            resultDiv.classList.add("hidden");
+        }
+
+        function hideError() {
+            errorDiv.classList.add("hidden");
+        }
+
+        function renderKural(data) {
+            hideError();
+            document.getElementById("kuralNumber").textContent = "Kural #" + data.number;
+            document.getElementById("line1").textContent = data.line1;
+            document.getElementById("line2").textContent = data.line2;
+            document.getElementById("engTranslation").textContent = data.eng;
+            document.getElementById("taMuVa").textContent = data.ta_mu_va;
+            document.getElementById("taSalamon").textContent = data.ta_salamon;
+            document.getElementById("taKalaignar").textContent = data.ta_kalaignar;
+            const chapParts = [];
+            if (data.chapter) chapParts.push(data.chapter);
+            if (data.section) chapParts.push(data.section);
+            document.getElementById("chapter").textContent = chapParts.join(" — ");
+            resultDiv.classList.remove("hidden");
+        }
+
+        async function searchKural() {
+            const num = kuralInput.value.trim();
+            if (!num) {
+                showError("Please enter a Kural number.");
+                return;
+            }
+            if (num < 1 || num > 1330) {
+                showError("Number must be between 1 and 1330.");
+                return;
+            }
+            try {
+                const resp = await fetch("/kural/" + num);
+                const data = await resp.json();
+                if (data.error) {
+                    showError(data.error);
+                } else {
+                    renderKural(data);
+                }
+            } catch {
+                showError("Failed to connect to the server.");
+            }
+        }
+
+        async function randomKural() {
+            try {
+                const resp = await fetch("/random");
+                const data = await resp.json();
+                if (data.error) {
+                    showError(data.error);
+                } else {
+                    renderKural(data);
+                }
+            } catch {
+                showError("Failed to connect to the server.");
+            }
+        }
+    </script>
+</body>
+</html>

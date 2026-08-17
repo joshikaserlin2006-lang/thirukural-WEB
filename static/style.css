@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+}
+
+.container {
+    max-width: 680px;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #1a1a2e;
+}
+
+header .subtitle {
+    color: #666;
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+.search-section {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.search-section input {
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    width: 240px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-section input:focus {
+    border-color: #4a6fa5;
+}
+
+.search-section button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+#searchBtn {
+    background: #4a6fa5;
+    color: #fff;
+}
+
+#searchBtn:hover {
+    background: #3a5a8a;
+}
+
+.secondary {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.secondary:hover {
+    background: #d0d0d0;
+}
+
+.error {
+    background: #ffe0e0;
+    color: #c0392b;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.result {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.kural-number {
+    font-size: 0.85rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.kural-text {
+    background: #fafafa;
+    border-left: 4px solid #4a6fa5;
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 20px;
+}
+
+.tamil-line {
+    font-size: 1.35rem;
+    line-height: 1.8;
+    color: #1a1a2e;
+}
+
+.kural-meta {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 24px;
+}
+
+.kural-section {
+    margin-bottom: 20px;
+}
+
+.kural-section h3 {
+    font-size: 0.85rem;
+    color: #4a6fa5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.kural-section p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.tamil-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+    .search-section input {
+        width: 100%;
+    }
+
+    .search-section button {
+        flex: 1;
+    }
+
+    .result {
+        padding: 20px;
+    }
+
+    .tamil-line {
+        font-size: 1.15rem;
+    }
+}
